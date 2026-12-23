@@ -1,5 +1,32 @@
 {
   "functions": {
-    "api/chat.js": { "maxDuration": 30 }
-  }
+    "api/chat.js": {
+      "maxDuration": 30
+    },
+    "api/pitch.js": {
+      "maxDuration": 30
+    }
+  },
+  "redirects": [
+    {
+      "destination": "/marketplace.html",
+      "permanent": false,
+      "source": "/login.html"
+    },
+    {
+      "destination": "/marketplace.html",
+      "permanent": false,
+      "source": "/shops.html"
+    },
+    {
+      "destination": "/marketplace.html",
+      "permanent": false,
+      "source": "/dashboard.html"
+    },
+    {
+      "destination": "/marketplace.html",
+      "permanent": false,
+      "source": "/shop/:path*"
+    }
+  ]
 }

@@ -1,6 +1,8 @@
 # DealAmigo — the B2B marketplace where AI negotiates the deal
 
 **Live: https://dealamigo-seven.vercel.app**
+**Secure marketplace beta:** https://dealamigo-seven.vercel.app/marketplace.html
+**No-account sandbox:** https://dealamigo-seven.vercel.app/demo.html
 
 DealAmigo is a marketplace that bridges the gap between small, local businesses
 and the bulk buyers who want to order from them. A supplier lists their shop
@@ -14,9 +16,9 @@ fixed-price checkout, it's a negotiation.** Millions of shops sell this way —
 over WhatsApp, across the counter, in whatever language the customer speaks —
 and no mainstream commerce platform is built for that. DealAmigo is.
 
-## Portfolio sandbox (current public demo)
+## Current release: secure marketplace beta and sandbox
 
-Open the interactive demo from the landing page. It uses fictional suppliers, a local deterministic pricing engine, a simulated owner approval flow, and receipts. It does not call an LLM, require an account, contact a supplier, or take payments. The original AI-assisted marketplace code is retained. Its live Supabase backend is currently unavailable, and its access controls and server-side payment verification require hardening before real accounts or transactions are restored. The legacy chat API is paused by default to prevent unauthenticated model charges; do not enable DEALAMIGO_LIVE_ENABLED until the server verifies owner and buyer authorization and validates stored state.
+Open the interactive demo from the landing page. It uses fictional suppliers, a local deterministic pricing engine, a simulated owner approval flow, and receipts. It does not call an LLM, require an account, contact a supplier, or take payments. The original AI-assisted marketplace code is retained but the old backend remains paused. The new marketplace beta uses a fresh Supabase database, buyer and owner accounts, catalog, server-authoritative negotiation RPCs and private receipts. Email confirmation is required. The optional AI product-pitch endpoint uses OpenRouter free models only (5 calls per buyer and 25 total per UTC day), with a labeled fallback. No paid models or real transactions are enabled. The original legacy chat API remains paused. For new setup run schema_v2_secure.sql, negotiation_v2.sql, and ai_quota_v2.sql in web/db; test_v2_secure.sql verifies core rules using rollback-only test fixtures. Email delivery is still subject to provider limits.
 
 Run the sandbox pricing tests with:
 
