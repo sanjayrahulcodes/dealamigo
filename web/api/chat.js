@@ -411,6 +411,8 @@ module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
+  // Fail closed until real account authorization, server-side state and payment controls are restored.
+  if (process.env.DEALAMIGO_LIVE_ENABLED !== "true") return res.status(503).json({ error: "Live negotiation temporarily unavailable. Use the isolated portfolio demo." });
 
   try {
     const { op, business, messages, state, clientKey } = req.body || {};

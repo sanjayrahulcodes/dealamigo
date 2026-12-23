@@ -14,6 +14,14 @@ fixed-price checkout, it's a negotiation.** Millions of shops sell this way —
 over WhatsApp, across the counter, in whatever language the customer speaks —
 and no mainstream commerce platform is built for that. DealAmigo is.
 
+## Portfolio sandbox (current public demo)
+
+Open the interactive demo from the landing page. It uses fictional suppliers, a local deterministic pricing engine, a simulated owner approval flow, and receipts. It does not call an LLM, require an account, contact a supplier, or take payments. The original AI-assisted marketplace code is retained. Its live Supabase backend is currently unavailable, and its access controls and server-side payment verification require hardening before real accounts or transactions are restored. The legacy chat API is paused by default to prevent unauthenticated model charges; do not enable DEALAMIGO_LIVE_ENABLED until the server verifies owner and buyer authorization and validates stored state.
+
+Run the sandbox pricing tests with:
+
+    node --test web/demo.test.cjs
+
 ## Why DealAmigo stands out
 
 - **It's a negotiation platform, not a storefront.** Every other small-business
@@ -47,7 +55,7 @@ clean typography, no stock video.
 
 ### Authentication (Supabase)
 Real accounts, not a demo toggle:
-- **Google sign-in** — fully configured and live (OAuth via Supabase Auth).
+- **Google sign-in** — implemented (OAuth via Supabase Auth); currently unavailable pending backend recovery.
 - **Email + password sign-up/login** — implemented in the app (`login.js`,
   `auth.js`); the Supabase project's email provider just needs to be switched
   on in the dashboard to go live (a one-click setting, not a code change).

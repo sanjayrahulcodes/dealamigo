@@ -1,0 +1,13 @@
+"use strict";
+const $=id=>document.getElementById(id),D=DealDemo;
+const money=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(n/100);
+let state=null;
+D.products.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name+" — "+p.supplier+" · "+money(p.price);$("product").append(o)});
+function log(text){const e=document.createElement("li");e.textContent=text;$("log").append(e);}
+function render(){if(!state)return;const s=state;$("buyer").hidden=false;const displayedRate=s.status==="closed"?s.final:s.offer;$("offer").textContent=money(displayedRate)+" per unit";$("total").textContent=s.quantity+" units · "+money(s.quantity*displayedRate);$("metrics").replaceChildren();for(const [k,v] of [["List price",money(s.p.price)],["Automatic floor",money(s.floor)],["Minimum quantity",s.p.moq],["Approval status",s.status]]){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=v;$("metrics").append(dt,dd)}$("proposal").hidden=s.status!=="negotiating";$("accept").hidden=s.status!=="negotiating";$("pending").hidden=s.status!=="pending";$("receipt").hidden=s.status!=="closed";$("reason").textContent=s.reason?s.reason+" Requested: "+money(s.pending||0):"";if(s.status==="closed")$("receiptText").textContent=s.p.name+" × "+s.quantity+" at "+money(s.final)+" = "+money(s.quantity*s.final);}
+function act(fn){try{$("error").textContent="";fn();render()}catch(e){$("error").textContent=e.message}}
+$("start").addEventListener("submit",e=>{e.preventDefault();act(()=>{state=D.start($("product").value,Number($("quantity").value));$("log").replaceChildren();log("Started order: "+state.quantity+" × "+state.p.name+" at "+money(state.offer));$("rate").value=(state.floor/100).toFixed(2);$("rate").max=(state.p.price/100).toFixed(2)})});
+$("proposal").addEventListener("submit",e=>{e.preventDefault();act(()=>{const rate=Math.round(Number($("rate").value)*100);state=D.propose(state,rate);log("Buyer proposed "+money(rate)+". "+(state.status==="pending"?state.reason:state.asks<=2?"Price held (first two requests).":"Counteroffer: "+money(state.offer)))})});
+$("accept").addEventListener("click",()=>act(()=>{state=D.accept(state);log(state.status==="closed"?"Buyer accepted. Demo receipt generated.":state.reason)}));
+$("approve").addEventListener("click",()=>act(()=>{state=D.decide(state,true);log("Owner approved the exception. Demo receipt generated.")}));
+$("reject").addEventListener("click",()=>act(()=>{state=D.decide(state,false);log("Owner rejected. Negotiation continues within the rules.")}));

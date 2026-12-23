@@ -1,0 +1,5 @@
+const test=require("node:test"),assert=require("node:assert/strict"),D=require("./demo-engine.js");
+test("holds two requests, then protects automatic floor",()=>{let s=D.start("notebooks",100);s=D.propose(s,5100);assert.equal(s.offer,6000);s=D.propose(s,5100);assert.equal(s.offer,6000);for(let i=0;i<8;i++){s=D.propose(s,5100);assert.ok(s.offer>=s.floor)}assert.equal(s.offer,5100);assert.equal(D.accept(s).final,5100)});
+test("below-floor cannot close without owner approval",()=>{let s=D.propose(D.start("notebooks",100),5000);assert.equal(s.status,"pending");assert.throws(()=>D.accept(s));assert.equal(D.decide(s,true).final,5000);assert.equal(D.decide(s,false).status,"negotiating")});
+test("small and large orders require approval",()=>{assert.equal(D.accept(D.start("notebooks",1)).status,"pending");assert.equal(D.accept(D.start("notebooks",500)).status,"pending")});
+test("invalid quantities and prices rejected",()=>{assert.throws(()=>D.start("notebooks",501));assert.throws(()=>D.start("notebooks",0));assert.throws(()=>D.propose(D.start("notebooks",100),-1))});
